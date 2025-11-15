@@ -1,0 +1,29 @@
+source "%val{config}/plugins/plug.kak/rc/plug.kak"
+plug "andreyorst/plug.kak" noload
+
+plug "andreyorst/powerline.kak" defer powerline %{
+    powerline-format global 'git bufname filetype mode_info line_column position'
+    powerline-toggle line_column off
+    set-option global powerline_ignore_warnings true
+    powerline-separator global none
+} defer powerline_bufname %{
+    set-option global powerline_shorten_bufname 'short'
+} config %{
+    powerline-start
+}
+
+plug "jordan-yee/kakoune-mysticaltutor-powerline" defer powerline_mysticaltutor %{
+    powerline-theme mysticaltutor
+}
+
+plug "caksoylar/kakoune-mysticaltutor" theme %{ colorscheme mysticaltutor }
+
+map global -docstring "quit" user q ':q!<ret>'
+map global -docstring "write!" user w ':wq!<ret>'
+
+map global normal '<c-d>' ': select-or-add-cursor<ret>' -docstring "add cursor on current word, and jump to the next match"
+
+map global -docstring "yank" user y '<a-|>xsel --input --clipboard<ret>'
+map global -docstring "!xsel" user P '!xsel --output --clipboard<ret>'
+map global -docstring "<a-!>xsel" user p '<a-!>xsel --output --clipboard<ret>'
+map global -docstring "|xel" user R '|xsel --output --clipboard<ret>'
